@@ -1,61 +1,64 @@
 import { CheckCircle2 } from "lucide-react";
 import { motion } from "motion/react";
-
-const plans = [
-  {
-    name: "Starter",
-    price: "₹2,999",
-    period: "/month",
-    description: "Perfect for independent tutors and small coaching centers.",
-    features: [
-      "Up to 100 Students",
-      "Live Classes & VOD (100 GB)",
-      "Basic Fee Collection",
-      "Objective Test Engine",
-      "Email Support"
-    ]
-  },
-  {
-    name: "Growth",
-    price: "₹7,999",
-    period: "/month",
-    description: "Ideal for growing institutions with multiple batches and teachers.",
-    features: [
-      "Up to 500 Students",
-      "Unlimited VOD Storage",
-      "Automated Payroll & CRM",
-      "1,000 AI Paper Evaluations/mo",
-      "Custom Branded App",
-      "Priority Phone Support"
-    ],
-    popular: true,
-  },
-  {
-    name: "Enterprise",
-    price: "Custom",
-    period: "",
-    description: "For large scale institutions needing custom integrations and dedicated support.",
-    features: [
-      "Unlimited Students",
-      "Unlimited AI Paper Evaluations",
-      "ERP Integration API",
-      "White-labeled Platform",
-      "Dedicated Account Manager",
-      "On-premise Deployment Auth"
-    ]
-  }
-]
+import { useTranslation } from "react-i18next";
 
 export default function Pricing() {
+  const { t } = useTranslation();
+
+  const plans = [
+    {
+      name: t('pricing.plan_starter_name'),
+      price: "₹2,999",
+      period: t('pricing.plan_starter_period'),
+      description: t('pricing.plan_starter_desc'),
+      features: [
+        t('pricing.f_100_students'),
+        t('pricing.f_live_vod_100'),
+        t('pricing.f_basic_fee'),
+        t('pricing.f_obj_test'),
+        t('pricing.f_email_support')
+      ]
+    },
+    {
+      name: t('pricing.plan_growth_name'),
+      price: "₹7,999",
+      period: t('pricing.plan_growth_period'),
+      description: t('pricing.plan_growth_desc'),
+      features: [
+        t('pricing.f_500_students'),
+        t('pricing.f_unlimited_vod'),
+        t('pricing.f_payroll_crm'),
+        t('pricing.f_1000_eval'),
+        t('pricing.f_custom_app'),
+        t('pricing.f_priority_phone')
+      ],
+      popular: true,
+    },
+    {
+      name: t('pricing.plan_enterprise_name'),
+      price: "Custom",
+      period: "",
+      description: t('pricing.plan_enterprise_desc'),
+      features: [
+        t('pricing.f_unlimited_students'),
+        t('pricing.f_unlimited_eval'),
+        t('pricing.f_erp_api'),
+        t('pricing.f_white_label'),
+        t('pricing.f_ded_manager'),
+        t('pricing.f_on_prem')
+      ]
+    }
+  ];
+
   return (
     <section id="pricing" className="py-16 md:py-24 bg-zinc-50 border-t border-zinc-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-16">
            <h2 className="text-4xl font-bold tracking-tighter text-zinc-950 mb-4">
-            Reasonable pricing for every <span className="text-brand-600 italic font-serif">stage.</span>
+            {t('pricing.title_pt1')} <span className="text-brand-600 italic font-serif">{t('pricing.title_pt2')}</span>
           </h2>
           <p className="text-lg text-zinc-500">
-            Enterprise-grade infrastructure without the enterprise price tag. Simple, transparent, and scalable.
+            {t('pricing.desc')}
           </p>
         </div>
 
@@ -71,7 +74,7 @@ export default function Pricing() {
             >
               {plan.popular && (
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-600 text-white text-[10px] font-bold uppercase tracking-[0.2em] py-1 px-3 rounded-full">
-                  Most Popular
+                  {t('pricing.most_popular')}
                 </div>
               )}
               
@@ -90,11 +93,11 @@ export default function Pricing() {
                   ? "bg-brand-600 text-white hover:bg-brand-700" 
                   : "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
               }`}>
-                {plan.price === "Custom" ? "Contact Sales" : "Start Free Trial"}
+                {plan.price === "Custom" ? t('pricing.contact_sales') : t('pricing.start_trial')}
               </button>
               
               <div className="flex-1">
-                <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-950 mb-4">Features included</p>
+                <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-950 mb-4">{t('pricing.features_included')}</p>
                 <ul className="space-y-3 pl-0">
                   {plan.features.map(feature => (
                     <li key={feature} className="flex items-start gap-3">

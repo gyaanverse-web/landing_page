@@ -1,9 +1,11 @@
 import { useRef } from "react";
 import { motion } from "motion/react";
 import { Star, ArrowLeft, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function Testimonials() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
 
   const scrollLeft = () => {
     if (scrollRef.current) {
@@ -25,7 +27,7 @@ export default function Testimonials() {
       initials: "AS"
     },
     {
-      quote: "Transitioning to Gyanverse was seamless. It replaced Zoom, our payment gateway, and our CRM. Everything just works.",
+      quote: "Transitioning to Gyaanverse was seamless. It replaced Zoom, our payment gateway, and our CRM. Everything just works.",
       author: "Priya V.",
       title: "Founder, Zenith Coaching",
       initials: "PV",
@@ -57,10 +59,10 @@ export default function Testimonials() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 mb-10 md:mb-16 flex flex-col md:flex-row items-end justify-between gap-6">
         <div className="max-w-2xl">
           <h2 className="text-4xl font-bold tracking-tighter text-zinc-950 mb-4">
-            Trusted by <span className="text-brand-600 italic font-serif">500+</span> Institutions
+            {t('testimonials.trusted_by')} <span className="text-brand-600 italic font-serif">500+</span> {t('testimonials.institutions')}
           </h2>
           <p className="text-lg text-zinc-500">
-            See how leading coaching centers are scaling their operations with Gyanverse.
+            {t('testimonials.desc')}
           </p>
         </div>
         <div className="flex items-center gap-3">

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { TrendingUp, AlertCircle, Sparkles, CheckCircle2 } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { useTranslation } from "react-i18next";
 
 const data = [
   { name: 'Week 1', physics: 75, maths: 82 },
@@ -12,6 +13,7 @@ const data = [
 ];
 
 export default function StudentDashboardPreview() {
+  const { t } = useTranslation();
   return (
     <section className="py-16 md:py-24 bg-white border-zinc-100 overflow-hidden relative">
       <div className="absolute inset-0 bg-zinc-50/50 skew-y-[-2deg] origin-top-left -z-10" />
@@ -19,13 +21,13 @@ export default function StudentDashboardPreview() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row items-end justify-between mb-10 md:mb-16 gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-600 mb-3">Student Experience</h2>
+            <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-600 mb-3">{t('student.badge')}</h2>
             <h3 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-950 leading-[1.1]">
-               Engage your learners with <span className="text-brand-600 italic font-serif">actionable</span> dashboards.
+               {t('student.title_pt1')} <span className="text-brand-600 italic font-serif">{t('student.title_pt2')}</span> {t('student.title_pt3')}
             </h3>
           </div>
           <p className="text-lg text-zinc-500 max-w-sm">
-            Give students complete visibility into their performance, upcoming tasks, and personalized AI learning insights.
+            {t('student.desc')}
           </p>
         </div>
 

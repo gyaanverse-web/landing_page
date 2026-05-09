@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { CheckCircle2, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function AIHighlight() {
+  const { t } = useTranslation();
   return (
     <section id="ai" aria-labelledby="ai-heading" className="py-16 md:py-24 bg-zinc-950 text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -12,16 +14,16 @@ export default function AIHighlight() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            <h2 id="ai-heading" className="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-300 mb-3">AI Subjective Paper Analysis</h2>
+            <h2 id="ai-heading" className="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-300 mb-3">{t('ai.badge')}</h2>
             <h3 className="text-4xl md:text-5xl font-bold tracking-tighter leading-[1.1] mb-6 text-zinc-100">
-              Upload solutions. Find <span className="text-zinc-300 italic font-serif">exact mistakes.</span>
+              {t('ai.headline_pt1')} <span className="text-zinc-300 italic font-serif">{t('ai.headline_pt2')}</span>
             </h3>
             <p className="text-zinc-300 text-lg mb-8 leading-relaxed">
-              Students can simply scan or upload their handwritten solutions. Our AI breaks down the working step-by-step, identifies the exact conceptual or calculation errors, and provides the correct methodology along with multiple alternative solutions.
+              {t('ai.description')}
             </p>
             
             <ul className="space-y-4 mb-10" aria-label="Key features of AI Analysis">
-              {['Scan or upload handwritten step-by-step solutions', 'Pinpoint exact mistakes in any intermediate step', 'Generates correct methods and alternative solutions', 'Instant, detailed feedback for personalized learning'].map((item, i) => (
+              {[t('ai.bullet1'), t('ai.bullet2'), t('ai.bullet3'), t('ai.bullet4')].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-zinc-200">
                   <CheckCircle2 className="w-6 h-6 text-brand-300 flex-shrink-0" aria-hidden="true" />
                   <span>{item}</span>
@@ -33,7 +35,7 @@ export default function AIHighlight() {
               aria-label="Read the detailed AI whitepaper"
               className="flex items-center gap-2 text-brand-300 font-semibold tracking-wide uppercase text-sm hover:text-brand-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 rounded-sm transition-colors"
             >
-              Read the AI Whitepaper <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              {t('ai.read_whitepaper')} <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </motion.div>
 
@@ -53,44 +55,44 @@ export default function AIHighlight() {
                     6/10
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-zinc-200">Student: Rahul S.</div>
-                    <div className="text-xs text-zinc-400">Calculus Mid-Term (Scanned)</div>
+                    <div className="text-sm font-bold text-zinc-200">{t('ai.student')}</div>
+                    <div className="text-xs text-zinc-400">{t('ai.test_name')}</div>
                   </div>
                 </div>
                 <div className="text-[10px] font-bold tracking-[0.2em] px-3 py-1 bg-green-500/10 text-green-300 rounded-full border border-green-500/20 uppercase">
-                  Evaluated
+                  {t('ai.evaluated')}
                 </div>
               </div>
               
               <div className="space-y-4">
                 <div className="p-4 rounded-xl border border-zinc-700 bg-zinc-950/50">
                   <div className="flex items-center justify-between mb-3">
-                    <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-[0.2em]">Scanned Upload</div>
+                    <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-[0.2em]">{t('ai.scanned_upload')}</div>
                   </div>
                   <p className="text-sm text-zinc-200 font-serif italic leading-loose">
-                    Step 1: ∫ x sin(x) dx <br />
-                    <span className="text-rose-300 border-b border-rose-300/50 pb-0.5">Step 2: = -x cos(x) - ∫ cos(x) dx</span> <br />
-                    Step 3: = -x cos(x) - sin(x) + C
+                    {t('ai.step1')} <br />
+                    <span className="text-rose-300 border-b border-rose-300/50 pb-0.5">{t('ai.step2')}</span> <br />
+                    {t('ai.step3')}
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl border border-rose-500/40 bg-rose-500/10 relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1 h-full bg-rose-500" aria-hidden="true" />
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="text-[10px] text-rose-300 uppercase font-bold tracking-[0.2em]">Exact Mistake Identified</div>
+                    <div className="text-[10px] text-rose-300 uppercase font-bold tracking-[0.2em]">{t('ai.mistake_title')}</div>
                   </div>
-                  <p className="text-sm text-rose-100">In Step 2, using integration by parts (uv - ∫vdu), you missed the negative sign from v = -cos(x). It should be + ∫ cos(x) dx.</p>
+                  <p className="text-sm text-rose-100">{t('ai.mistake_desc')}</p>
                 </div>
 
                 <div className="p-4 rounded-xl border border-brand-500/40 bg-brand-500/10 relative overflow-hidden">
                   <div className="absolute top-0 left-0 w-1 h-full bg-brand-500" aria-hidden="true" />
                   <div className="flex items-center gap-2 mb-2">
                     <SparklesIcon className="w-4 h-4 text-brand-300" aria-hidden="true" />
-                    <div className="text-[10px] text-brand-300 uppercase font-bold tracking-[0.2em]">Alternative Solution</div>
+                    <div className="text-[10px] text-brand-300 uppercase font-bold tracking-[0.2em]">{t('ai.alt_title')}</div>
                   </div>
                   <p className="text-sm text-brand-100">
-                    Calculated correct answer: -x cos(x) + sin(x) + C. <br/>
-                    <span className="opacity-90 mt-1 block">Tip: You can also solve this faster using the DI method (tabular integration).</span>
+                    {t('ai.alt_desc')} <br/>
+                    <span className="opacity-90 mt-1 block">{t('ai.alt_tip')}</span>
                   </p>
                 </div>
               </div>

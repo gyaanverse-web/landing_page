@@ -1,59 +1,62 @@
 import { motion } from "motion/react";
 import { Users, Video, CreditCard, BrainCircuit, BarChart3, ShieldCheck } from "lucide-react";
-
-const features = [
-  {
-    title: "Live Classes & VOD Hosting",
-    description: "High-definition streaming with zero lag, plus secure VOD storage for past sessions.",
-    icon: Video,
-    className: "md:col-span-2 md:row-span-2",
-  },
-  {
-    title: "AI Paper Analysis",
-    description: "Automated grading and deep insights for subjective and objective testing.",
-    icon: BrainCircuit,
-    className: "md:col-span-1 md:row-span-2 bg-zinc-950 text-white",
-    iconClassName: "text-brand-400",
-  },
-  {
-    title: "Teacher & Student CRM",
-    description: "Manage attendance, schedules, and performance from a single centralized hub.",
-    icon: Users,
-    className: "md:col-span-1",
-  },
-  {
-    title: "Integrated Transactions",
-    description: "Automate fee collections, invoices, and payment reminders effortlessly.",
-    icon: CreditCard,
-    className: "md:col-span-1",
-  },
-  {
-    title: "Advanced Analytics",
-    description: "Predictive insights on student performance and institutional growth.",
-    icon: BarChart3,
-    className: "md:col-span-1",
-  },
-  {
-    title: "Bank-Grade Security",
-    description: "Your data and intellectual property are encrypted and strictly protected.",
-    icon: ShieldCheck,
-    className: "md:col-span-1 bg-brand-50 border-brand-100",
-    iconClassName: "text-brand-600",
-  },
-];
+import { useTranslation } from "react-i18next";
 
 export default function Features() {
+  const { t } = useTranslation();
+
+  const features = [
+    {
+      title: t('features.f1_title'),
+      description: t('features.f1_desc'),
+      icon: Video,
+      className: "md:col-span-2 md:row-span-2",
+    },
+    {
+      title: t('features.f2_title'),
+      description: t('features.f2_desc'),
+      icon: BrainCircuit,
+      className: "md:col-span-1 md:row-span-2 bg-zinc-950 text-white",
+      iconClassName: "text-brand-400",
+    },
+    {
+      title: t('features.f3_title'),
+      description: t('features.f3_desc'),
+      icon: Users,
+      className: "md:col-span-1",
+    },
+    {
+      title: t('features.f4_title'),
+      description: t('features.f4_desc'),
+      icon: CreditCard,
+      className: "md:col-span-1",
+    },
+    {
+      title: t('features.f5_title'),
+      description: t('features.f5_desc'),
+      icon: BarChart3,
+      className: "md:col-span-1",
+    },
+    {
+      title: t('features.f6_title'),
+      description: t('features.f6_desc'),
+      icon: ShieldCheck,
+      className: "md:col-span-1 bg-brand-50 border-brand-100",
+      iconClassName: "text-brand-600",
+    },
+  ];
+
   return (
     <section id="features" className="py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-end mb-10 md:mb-16 gap-6">
         <div className="max-w-2xl">
-          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-600 mb-3">Platform Capabilities</h2>
+          <h2 className="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-600 mb-3">{t('features.badge')}</h2>
           <h3 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-950 leading-[1.1]">
-            Everything a modern institution needs to <span className="text-brand-600 italic font-serif">scale.</span>
+            {t('features.headline_pt1')} <span className="text-brand-600 italic font-serif">{t('features.headline_pt2')}</span>
           </h3>
         </div>
         <p className="text-lg text-zinc-500 max-w-sm">
-          Stop juggling multiple tools. Gyanverse unifies your entire educational ecosystem under one unified dashboard.
+          {t('features.description')}
         </p>
       </div>
 
@@ -78,7 +81,7 @@ export default function Features() {
                 <Icon className={`w-6 h-6 ${feature.iconClassName || (isDark ? "text-white" : "text-zinc-700")}`} />
               </div>
 
-              {feature.title === "Live Classes & VOD Hosting" && (
+              {feature.title === t('features.f1_title') && (
                 <div className="absolute top-8 right-8 bottom-32 left-32 md:left-48 bg-zinc-900 rounded-2xl border border-zinc-200/20 shadow-xl shadow-zinc-900/10 overflow-hidden hidden sm:flex flex-col">
                   {/* Video Mockup Header */}
                   <div className="h-10 bg-zinc-800/80 backdrop-blur-md px-4 flex items-center justify-between border-b border-zinc-700/50">

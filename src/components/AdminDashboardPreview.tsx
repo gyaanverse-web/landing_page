@@ -63,7 +63,7 @@ export default function AdminDashboardPreview() {
             <div className="hidden md:flex w-64 bg-zinc-50 border-r border-zinc-200 flex-col shrink-0 relative z-20">
               <div className="h-20 flex items-center px-8 border-b border-zinc-200">
                 <span className="text-xl font-black tracking-tighter uppercase text-zinc-900">
-                  Gyanverse
+                  Gyaanverse
                 </span>
               </div>
               
